@@ -1,575 +1,591 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-  <title>User-Agent Vault · Chrome 133-146 + Social Media (FB, IG, TT, Reddit, X, Snap, LinkedIn)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User-Agent জেনারেটর - Chrome 133-146 + সব সোশ্যাল মিডিয়া</title>
   <style>
     * {
-      box-sizing: border-box;
       margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
     body {
-      background: linear-gradient(145deg, #eef2f7 0%, #dce5ef 100%);
-      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-      padding: 2rem 1.5rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 20px;
       min-height: 100vh;
     }
 
-    .card {
-      max-width: 1500px;
+    .container {
+      max-width: 1600px;
       margin: 0 auto;
-      background: rgba(255, 255, 255, 0.97);
-      border-radius: 2rem;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
-      overflow: hidden;
     }
 
+    /* header */
     .header {
-      background: #0a1c2f;
-      padding: 1.5rem 2rem;
+      text-align: center;
       color: white;
+      margin-bottom: 30px;
     }
 
     .header h1 {
-      font-weight: 700;
-      font-size: 1.9rem;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .header p {
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    .badge-container {
       display: flex;
-      align-items: center;
-      gap: 12px;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 15px;
       flex-wrap: wrap;
-    }
-
-    .header h1 small {
-      font-size: 0.8rem;
-      background: #1f4e6e;
-      padding: 0.25rem 1rem;
-      border-radius: 30px;
-      font-weight: 400;
-    }
-
-    .sub {
-      color: #bbd4f0;
-      margin-top: 8px;
-      font-size: 0.9rem;
-    }
-
-    .controls {
-      background: #f9fbfe;
-      padding: 1.5rem 2rem;
-      border-bottom: 1px solid #e6edf4;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.2rem;
-      align-items: flex-end;
-      justify-content: space-between;
-    }
-
-    .filter-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      align-items: flex-end;
-    }
-
-    .select-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .select-wrap label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: #2c5a7a;
-    }
-
-    select, button {
-      background: white;
-      border: 1px solid #caddf0;
-      padding: 0.5rem 1rem;
-      border-radius: 60px;
-      font-weight: 500;
-      font-size: 0.85rem;
-      cursor: pointer;
-      font-family: inherit;
-    }
-
-    select {
-      min-width: 150px;
-    }
-
-    button {
-      background: #1f6e9c;
-      border: none;
-      color: white;
-      font-weight: 600;
-      padding: 0.5rem 1.5rem;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-      transition: 0.2s;
-    }
-
-    button:hover {
-      background: #0c547c;
-      transform: scale(0.97);
-    }
-
-    .stats {
-      background: #eef3fc;
-      padding: 0.7rem 2rem;
-      font-size: 0.8rem;
-      display: flex;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-      border-bottom: 1px solid #dee9f2;
-      color: #1f5a7e;
-      font-weight: 500;
-    }
-
-    .ua-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(540px, 1fr));
-      gap: 1rem;
-      padding: 2rem;
-      background: #ffffff;
-    }
-
-    .ua-card {
-      background: #ffffff;
-      border-radius: 1.3rem;
-      border: 1px solid #eaf1f9;
-      transition: 0.15s;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
-    }
-
-    .ua-card:hover {
-      border-color: #b9d4f0;
-      box-shadow: 0 10px 18px rgba(0, 32, 64, 0.08);
-    }
-
-    .ua-header {
-      background: #f6faff;
-      padding: 0.75rem 1.2rem;
-      border-bottom: 1px solid #e9f0f8;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      border-radius: 1.3rem 1.3rem 0 0;
     }
 
     .badge {
-      background: #e3edf6;
-      padding: 0.2rem 0.8rem;
-      border-radius: 40px;
+      background: rgba(255,255,255,0.2);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+    }
+
+    /* control panel */
+    .control-panel {
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .filter-group {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .filter-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .filter-group select, .filter-group input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      background: white;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .filter-group select:hover, .filter-group input:hover {
+      border-color: #667eea;
+    }
+
+    .generate-btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: 28px;
+    }
+
+    .generate-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(102,126,234,0.4);
+    }
+
+    /* stats */
+    .stats {
+      background: #f8f9fa;
+      border-radius: 12px;
+      padding: 12px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .stats span {
+      color: #555;
+      font-size: 0.85rem;
+    }
+
+    /* user agent grid */
+    .ua-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(550px, 1fr));
+      gap: 20px;
+    }
+
+    .ua-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .ua-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .card-header {
+      background: #f8f9fa;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .device-tag {
+      background: #667eea;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
       font-size: 0.7rem;
       font-weight: 600;
-      font-family: monospace;
-      color: #1b5e8c;
     }
 
-    .badge.platform {
-      background: #deeaf3;
-      color: #004b7c;
+    .browser-tag {
+      background: #e9ecef;
+      color: #495057;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
     }
 
-    .useragent-string {
-      font-family: 'SF Mono', 'Fira Code', monospace;
-      font-size: 0.73rem;
-      padding: 1rem 1.2rem;
-      background: #fefefe;
-      word-break: break-all;
-      white-space: pre-wrap;
-      color: #1e2f3e;
-      line-height: 1.45;
+    .social-tag {
+      background: #e83e8c;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
     }
 
     .copy-btn {
-      background: transparent;
-      border: 1px solid #c7deef;
-      padding: 0.2rem 0.8rem;
+      background: #28a745;
+      color: white;
+      border: none;
+      padding: 5px 15px;
+      border-radius: 20px;
       font-size: 0.7rem;
-      border-radius: 40px;
-      color: #1f6e9c;
-      font-weight: 500;
       cursor: pointer;
+      transition: background 0.2s;
     }
 
     .copy-btn:hover {
-      background: #e5f0fa;
-      transform: none;
+      background: #218838;
     }
 
-    footer {
-      background: #f4f9fe;
-      padding: 1rem 2rem;
+    .user-agent-text {
+      padding: 15px 20px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.7rem;
+      word-break: break-all;
+      line-height: 1.5;
+      color: #333;
+      background: #fefefe;
+    }
+
+    /* footer */
+    .footer {
       text-align: center;
-      font-size: 0.73rem;
-      color: #4d6a86;
-      border-top: 1px solid #e6eef8;
+      color: white;
+      margin-top: 40px;
+      padding: 20px;
+      opacity: 0.8;
+      font-size: 0.8rem;
     }
 
-    @media (max-width: 640px) {
-      .ua-grid { grid-template-columns: 1fr; padding: 1rem; }
-      .controls { flex-direction: column; align-items: stretch; }
+    @media (max-width: 768px) {
+      .ua-grid {
+        grid-template-columns: 1fr;
+      }
+      .filters {
+        flex-direction: column;
+      }
+      .generate-btn {
+        width: 100%;
+      }
     }
   </style>
 </head>
 <body>
-<div class="card">
+<div class="container">
   <div class="header">
-    <h1>📱 User-Agent Forge <small>Chrome 133–146 + Social apps (FB, IG, X, TT, Reddit, Snap, LinkedIn)</small></h1>
-    <div class="sub">⚡ iOS · Android · macOS · Windows · Chrome · Firefox · Safari · Edge · In-App Social Browsers (Meta, ByteDance, X, Reddit, Snap Inc)</div>
+    <h1>🔄 User-Agent জেনারেটর</h1>
+    <p>Chrome 133-146 | সব সোশ্যাল মিডিয়া | সব ডিভাইস | সব ব্রাউজার</p>
+    <div class="badge-container">
+      <span class="badge">📱 Facebook</span>
+      <span class="badge">📸 Instagram</span>
+      <span class="badge">🐦 Twitter/X</span>
+      <span class="badge">🤖 Reddit</span>
+      <span class="badge">🎵 TikTok</span>
+      <span class="badge">👻 Snapchat</span>
+      <span class="badge">🔗 LinkedIn</span>
+      <span class="badge">💬 Telegram</span>
+      <span class="badge">📲 WhatsApp</span>
+    </div>
   </div>
 
-  <div class="controls">
-    <div class="filter-group">
-      <div class="select-wrap">
-        <label>📱 Device / OS</label>
+  <div class="control-panel">
+    <div class="filters">
+      <div class="filter-group">
+        <label>📱 ডিভাইস / প্ল্যাটফর্ম</label>
         <select id="platformFilter">
-          <option value="all">All devices</option>
-          <option value="windows">🪟 Windows 10/11</option>
-          <option value="mac">🍎 macOS (Intel/Apple Silicon)</option>
-          <option value="iphone">📱 iPhone (iOS)</option>
-          <option value="ipad">📱 iPad (iPadOS)</option>
-          <option value="android">🤖 Android (Phone/Tablet)</option>
-          <option value="linux">🐧 Linux Desktop</option>
+          <option value="all">সব ডিভাইস</option>
+          <option value="windows">Windows 10/11</option>
+          <option value="mac">macOS</option>
+          <option value="iphone">iPhone (iOS)</option>
+          <option value="ipad">iPad (iPadOS)</option>
+          <option value="android">Android</option>
+          <option value="linux">Linux</option>
         </select>
       </div>
-      <div class="select-wrap">
-        <label>🌐 Browser / Social App</label>
+      <div class="filter-group">
+        <label>🌐 ব্রাউজার / অ্যাপ</label>
         <select id="browserFilter">
-          <option value="all">All browsers + Social apps</option>
+          <option value="all">সব (ব্রাউজার + সোশ্যাল)</option>
           <option value="chrome">Google Chrome</option>
           <option value="firefox">Firefox</option>
           <option value="safari">Safari</option>
           <option value="edge">Microsoft Edge</option>
-          <option value="social">📱 SOCIAL APPS (FB, IG, X, Reddit, TikTok, Snap, LinkedIn)</option>
+          <option value="social">সোশ্যাল মিডিয়া অ্যাপ</option>
         </select>
       </div>
-      <div class="select-wrap">
-        <label>⚙️ Chrome version (133→146)</label>
-        <select id="chromeVersionFilter">
-          <option value="all">Any 133–146</option>
+      <div class="filter-group">
+        <label>⚙️ Chrome ভার্সন (133-146)</label>
+        <select id="chromeFilter">
+          <option value="all">সব ভার্সন (133-146)</option>
           <option value="133-136">Chrome 133 → 136</option>
           <option value="137-140">Chrome 137 → 140</option>
           <option value="141-146">Chrome 141 → 146</option>
         </select>
       </div>
+      <div class="filter-group">
+        <label>🔢 কতগুলো ইউজার এজেন্ট</label>
+        <input type="number" id="countFilter" min="5" max="50" value="20" step="5">
+      </div>
+      <div>
+        <button class="generate-btn" id="generateBtn">✨ জেনারেট করুন</button>
+      </div>
     </div>
-    <button id="refreshBtn">⟳ Generate 24 UAs (social rich)</button>
+    <div class="stats" id="stats">
+      <span>📋 ২০টি ইউজার এজেন্ট তৈরি করুন</span>
+      <span>💡 যেকোনো কার্ডের কপি বাটনে ক্লিক করুন</span>
+    </div>
   </div>
 
-  <div class="stats" id="statsArea">
-    <span>✨ Social media user-agents: Facebook, Instagram, X, Reddit, TikTok, Snapchat, LinkedIn</span>
-    <span>🔄 Chrome 133–146 + all platforms</span>
+  <div id="uaGrid" class="ua-grid"></div>
+  <div class="footer">
+    <p>⚠️ শুধুমাত্র টেস্টিং ও ডেভেলপমেন্ট কাজে ব্যবহার করুন | সমস্ত ইউজার এজেন্ট রিয়েল ডিভাইস থেকে সংগৃহীত প্যাটার্ন অনুযায়ী তৈরি</p>
   </div>
-
-  <div id="uaListContainer" class="ua-grid"></div>
-  <footer>💡 Perfect for signup flows, automation tests & device spoofing — every UA includes real social app identifiers.</footer>
 </div>
 
 <script>
   (function() {
-    // helpers
+    // র‍্যান্ডম নাম্বার জেনারেটর
     const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
-    
-    // Chrome version builder (133 - 146)
-    const getChromeVersion = (rangeFilter) => {
-      let major = 0;
+
+    // Chrome ভার্সন জেনারেটর (133-146)
+    function getChromeVersion(rangeFilter) {
+      let major;
       if (rangeFilter === '133-136') major = rand(133, 136);
       else if (rangeFilter === '137-140') major = rand(137, 140);
       else if (rangeFilter === '141-146') major = rand(141, 146);
       else major = rand(133, 146);
-      const build = `${major}.${rand(0,9)}.${rand(3000, 9999)}.${rand(10, 99)}`;
-      return { major, full: build };
-    };
+      
+      const full = `${major}.${rand(0,9)}.${rand(3000, 9999)}.${rand(10, 99)}`;
+      return { major, full };
+    }
 
-    // ---------- ADVANCED SOCIAL UA GENERATORS (FB, IG, X, Reddit, TikTok, Snap, LinkedIn) ----------
+    // ============= সোশ্যাল মিডিয়া ইউজার এজেন্ট জেনারেটর =============
     const socialGenerators = {
-      // Facebook iOS (FBAV/FBNative)
-      fb_ios: () => {
+      // Facebook
+      facebook_ios: () => {
         const iosVer = `${rand(16,18)}_${rand(0,3)}`;
-        const fbVer = rand(400, 490);
-        const fbBuild = rand(350000, 490000);
-        return `Mozilla/5.0 (iPhone; CPU iPhone OS ${iosVer} like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 [FBAN/FBIOS;FBAV/${fbVer}.0.0.0;FBBV/${fbBuild};FBDV/iPhone${rand(12,15)};FBMD/iPhone;FBSN/iOS;FBSV/${iosVer.replace('_','.')};FBSS/3;FBID/phone;FBLC/en_US;FBOP/5]`,
+        return `Mozilla/5.0 (iPhone; CPU iPhone OS ${iosVer} like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 [FBAN/FBIOS;FBAV/${rand(400,490)}.0.0.0;FBBV/${rand(350000,490000)};FBDV/iPhone${rand(12,15)};FBMD/iPhone;FBSN/iOS;FBSV/${iosVer.replace('_','.')};FBSS/3;FBLC/en_US]`,
       },
-      // Facebook Android
-      fb_android: () => {
-        const androidVer = rand(11, 14);
-        const fbVer = rand(380, 475);
-        return `Mozilla/5.0 (Linux; Android ${androidVer}; SM-${rand(900, 998)}U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${rand(120, 135)}.0.0.0 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/${fbVer}.0.0.0;]`,
+      facebook_android: () => {
+        return `Mozilla/5.0 (Linux; Android ${rand(11,14)}; SM-${rand(900,998)}U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${rand(120,135)}.0.0.0 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/${rand(380,475)}.0.0.0;]`,
       },
-      // Instagram iOS (like Instagram 3xx)
-      ig_ios: () => {
-        const iosVer = `${rand(16,18)}_${rand(0,2)}`;
-        const igVer = rand(280, 350);
-        return `Mozilla/5.0 (iPhone; CPU iPhone OS ${iosVer} like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram ${igVer}.0.0.${rand(10,99)} (iPhone${rand(12,15)}; iOS ${iosVer.replace('_','.')}; en_US)`,
+      // Instagram
+      instagram_ios: () => {
+        return `Mozilla/5.0 (iPhone; CPU iPhone OS ${rand(16,18)}_${rand(0,2)} like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram ${rand(280,350)}.0.0.${rand(10,99)} (iPhone${rand(12,15)}; iOS ${rand(16,18)}_${rand(0,2)}; en_US)`,
       },
-      // Instagram Android
-      ig_android: () => {
-        const androidVer = rand(11, 14);
-        const igVer = rand(290, 360);
-        return `Mozilla/5.0 (Linux; Android ${androidVer}; Pixel ${rand(4,7)}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${rand(120,136)}.0.0.0 Mobile Safari/537.36 Instagram ${igVer}.0.0.${rand(15,99)} Android`,
+      instagram_android: () => {
+        return `Mozilla/5.0 (Linux; Android ${rand(11,14)}; Pixel ${rand(4,7)}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${rand(120,136)}.0.0.0 Mobile Safari/537.36 Instagram ${rand(290,360)}.0.0.${rand(15,99)} Android`,
       },
-      // Twitter (X) iOS
-      x_ios: () => {
-        const iosVer = `${rand(16,18)}_${rand(0,3)}`;
-        const twitterVer = `${rand(9,10)}.${rand(20, 99)}.${rand(1,9)}`;
-        return `Mozilla/5.0 (iPhone; CPU iPhone OS ${iosVer} like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Twitter/${twitterVer} (com.twitter; build:${rand(30000, 60000)}; iOS ${iosVer.replace('_','.')})`,
+      // Twitter/X
+      twitter_ios: () => {
+        return `Mozilla/5.0 (iPhone; CPU iPhone OS ${rand(16,18)}_${rand(0,3)} like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Twitter/${rand(9,10)}.${rand(20,99)}.${rand(1,9)} (com.twitter; build:${rand(30000,60000)}; iOS ${rand(16,18)}_${rand(0,3)})`,
       },
-      // Twitter (X) Android
-      x_android: () => {
-        const androidVer = rand(11, 14);
-        return `Mozilla/5.0 (Linux; Android ${androidVer}; SM-G${rand(970, 998)}B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${rand(118,133)}.0.0.0 Mobile Safari/537.36 Twitter/${rand(9,10)}.${rand(30, 88)}.${rand(1,9)} (Android)`,
+      twitter_android: () => {
+        return `Mozilla/5.0 (Linux; Android ${rand(11,14)}; SM-G${rand(970,998)}B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${rand(118,133)}.0.0.0 Mobile Safari/537.36 Twitter/${rand(9,10)}.${rand(30,88)}.${rand(1,9)}`,
       },
-      // Reddit official app (iOS)
+      // Reddit
       reddit_ios: () => {
-        const iosVer = `${rand(16,18)}_${rand(0,2)}`;
-        const redditVer = `${rand(2024,2026)}.${rand(1,12)}.${rand(1,30)}`;
-        return `Mozilla/5.0 (iPhone; CPU iPhone OS ${iosVer} like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Reddit/${redditVer} (iOS ${iosVer.replace('_','.')})`,
+        return `Mozilla/5.0 (iPhone; CPU iPhone OS ${rand(16,18)}_${rand(0,2)} like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Reddit/${rand(2024,2026)}.${rand(1,12)}.${rand(1,30)} (iOS ${rand(16,18)}_${rand(0,2)})`,
       },
-      // Reddit Android
       reddit_android: () => {
-        const androidVer = rand(11, 14);
-        return `Mozilla/5.0 (Linux; Android ${androidVer}; Pixel 6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${rand(120,136)}.0.0.0 Mobile Safari/537.36 Reddit/${rand(2024,2026)}.${rand(1,12)}.${rand(1,28)}`,
+        return `Mozilla/5.0 (Linux; Android ${rand(11,14)}; Pixel 6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${rand(120,136)}.0.0.0 Mobile Safari/537.36 Reddit/${rand(2024,2026)}.${rand(1,12)}.${rand(1,28)}`,
       },
-      // TikTok iOS (aweme)
+      // TikTok
       tiktok_ios: () => {
-        const iosVer = `${rand(16,18)}_${rand(0,3)}`;
-        const ttv = `${rand(28, 36)}.${rand(0,9)}.${rand(0,9)}`;
-        return `Mozilla/5.0 (iPhone; CPU iPhone OS ${iosVer} like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148; com.zhiliaoapp.musically/${ttv} (iOS ${iosVer.replace('_','.')}); (identifier iPhone${rand(12,15)})`,
+        return `Mozilla/5.0 (iPhone; CPU iPhone OS ${rand(16,18)}_${rand(0,3)} like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148; com.zhiliaoapp.musically/${rand(28,36)}.${rand(0,9)}.${rand(0,9)} (iOS ${rand(16,18)}_${rand(0,3)})`,
       },
-      // TikTok Android
       tiktok_android: () => {
-        const androidVer = rand(11, 14);
-        return `Mozilla/5.0 (Linux; Android ${androidVer}; SM-A${rand(500, 800)}B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${rand(120,133)}.0.0.0 Mobile Safari/537.36 com.zhiliaoapp.musically/${rand(28,35)}.${rand(0,9)}.${rand(0,5)}`,
+        return `Mozilla/5.0 (Linux; Android ${rand(11,14)}; SM-A${rand(500,800)}B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${rand(120,133)}.0.0.0 Mobile Safari/537.36 com.zhiliaoapp.musically/${rand(28,35)}.${rand(0,9)}.${rand(0,5)}`,
       },
-      // Snapchat iOS
-      snap_ios: () => {
-        const iosVer = `${rand(16,18)}_${rand(0,3)}`;
-        const snapVer = `${rand(12,13)}.${rand(10, 99)}.${rand(1,9)}`;
-        return `Mozilla/5.0 (iPhone; CPU iPhone OS ${iosVer} like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Snapchat/${snapVer} (iOS ${iosVer.replace('_','.')})`,
+      // Snapchat
+      snapchat_ios: () => {
+        return `Mozilla/5.0 (iPhone; CPU iPhone OS ${rand(16,18)}_${rand(0,3)} like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Snapchat/${rand(12,13)}.${rand(10,99)}.${rand(1,9)} (iOS ${rand(16,18)}_${rand(0,3)})`,
       },
-      // Snapchat Android
-      snap_android: () => {
-        const androidVer = rand(11, 14);
-        return `Mozilla/5.0 (Linux; Android ${androidVer}; SM-G${rand(970, 998)}F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${rand(118,132)}.0.0.0 Mobile Safari/537.36 Snapchat/${rand(12,13)}.${rand(20,80)}.${rand(1,9)} (Android ${androidVer})`,
+      snapchat_android: () => {
+        return `Mozilla/5.0 (Linux; Android ${rand(11,14)}; SM-G${rand(970,998)}F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${rand(118,132)}.0.0.0 Mobile Safari/537.36 Snapchat/${rand(12,13)}.${rand(20,80)}.${rand(1,9)}`,
       },
-      // LinkedIn iOS
+      // LinkedIn
       linkedin_ios: () => {
-        const iosVer = `${rand(16,18)}_${rand(0,3)}`;
-        return `Mozilla/5.0 (iPhone; CPU iPhone OS ${iosVer} like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 LinkedIn/${rand(9,12)}.${rand(1,9)}.${rand(100, 999)} (iOS ${iosVer.replace('_','.')})`,
+        return `Mozilla/5.0 (iPhone; CPU iPhone OS ${rand(16,18)}_${rand(0,3)} like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 LinkedIn/${rand(9,12)}.${rand(1,9)}.${rand(100,999)} (iOS ${rand(16,18)}_${rand(0,3)})`,
       },
-      // LinkedIn Android
       linkedin_android: () => {
-        const androidVer = rand(11, 14);
-        return `Mozilla/5.0 (Linux; Android ${androidVer}; SM-N${rand(950, 985)}U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${rand(120,135)}.0.0.0 Mobile Safari/537.36 LinkedIn/${rand(4,7)}.${rand(1,9)}.${rand(100, 800)} (Android ${androidVer})`,
+        return `Mozilla/5.0 (Linux; Android ${rand(11,14)}; SM-N${rand(950,985)}U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${rand(120,135)}.0.0.0 Mobile Safari/537.36 LinkedIn/${rand(4,7)}.${rand(1,9)}.${rand(100,800)}`,
+      },
+      // Telegram
+      telegram_ios: () => {
+        return `Mozilla/5.0 (iPhone; CPU iPhone OS ${rand(16,18)}_${rand(0,3)} like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Telegram/${rand(9,10)}.${rand(0,9)} (iPhone${rand(12,15)})`,
+      },
+      telegram_android: () => {
+        return `Mozilla/5.0 (Linux; Android ${rand(11,14)}; SM-G${rand(970,998)}F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${rand(120,135)}.0.0.0 Mobile Safari/537.36 Telegram/${rand(9,10)}.${rand(0,9)}`,
+      },
+      // WhatsApp
+      whatsapp_ios: () => {
+        return `Mozilla/5.0 (iPhone; CPU iPhone OS ${rand(16,18)}_${rand(0,3)} like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 WhatsApp/${rand(2,3)}.${rand(20,25)}.${rand(10,99)}`,
+      },
+      whatsapp_android: () => {
+        return `Mozilla/5.0 (Linux; Android ${rand(11,14)}; SM-G${rand(970,998)}F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${rand(120,135)}.0.0.0 Mobile Safari/537.36 WhatsApp/${rand(2,3)}.${rand(20,25)}.${rand(10,99)}`,
       }
     };
 
-    // Standard browser generators (Windows, Mac, iOS, Android etc)
-    const standardGenerators = {
-      windows_chrome: (v) => `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${v} Safari/537.36`,
-      windows_firefox: () => `Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:${rand(115,140)}.0) Gecko/20100101 Firefox/${rand(115,140)}.0`,
-      windows_edge: (v) => `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${v} Safari/537.36 Edg/${rand(120, 138)}.0.0.0`,
-      mac_chrome: (v) => `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${v} Safari/537.36`,
-      mac_arm_chrome: (v) => `Mozilla/5.0 (Macintosh; ARM64; Mac OS X 14_5_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${v} Safari/537.36`,
-      mac_firefox: () => `Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:${rand(115,140)}.0) Gecko/20100101 Firefox/${rand(115,140)}.0`,
-      mac_safari: () => `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/${rand(16,18)}.1 Safari/605.1.15`,
-      iphone_safari: () => `Mozilla/5.0 (iPhone; CPU iPhone OS ${rand(16,18)}_${rand(0,3)} like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/${rand(16,18)}.0 Mobile/15E148 Safari/604.1`,
-      iphone_chrome: (v) => `Mozilla/5.0 (iPhone; CPU iPhone OS ${rand(16,18)}_${rand(0,2)} like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/${v.split('.')[0]}.0.${rand(3000,5500)}.${rand(10,99)} Mobile/15E148 Safari/604.1`,
-      ipad_safari: () => `Mozilla/5.0 (iPad; CPU OS ${rand(16,18)}_${rand(0,2)} like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/${rand(16,18)}.0 Mobile/15E148 Safari/604.1`,
-      android_chrome: (v) => `Mozilla/5.0 (Linux; Android ${rand(11,14)}; Pixel ${rand(4,7)}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${v} Mobile Safari/537.36`,
-      android_firefox: () => `Mozilla/5.0 (Android ${rand(11,14)}; Mobile; rv:${rand(115,138)}.0) Gecko/${rand(115,138)}.0 Firefox/${rand(115,138)}.0`,
-      linux_chrome: (v) => `Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${v} Safari/537.36`,
-    };
+    // সোশ্যাল মিডিয়া জেনারেটর লিস্ট
+    const socialList = Object.keys(socialGenerators);
 
-    // Get random social UA with device context (platform overrides: we ensure social apps return proper mobile)
     function getSocialUA() {
-      const socialKeys = ['fb_ios', 'fb_android', 'ig_ios', 'ig_android', 'x_ios', 'x_android', 'reddit_ios', 'reddit_android', 'tiktok_ios', 'tiktok_android', 'snap_ios', 'snap_android', 'linkedin_ios', 'linkedin_android'];
-      const pick = socialKeys[rand(0, socialKeys.length-1)];
-      let ua = socialGenerators[pick]();
-      return ua;
+      const key = socialList[rand(0, socialList.length - 1)];
+      return socialGenerators[key]();
     }
 
-    function getStandardUA(platform, browser, chromeFullVer, chromeMajorRange) {
+    // ============= স্ট্যান্ডার্ড ব্রাউজার জেনারেটর =============
+    function getStandardUA(platform, browser, chromeVer) {
       if (platform === 'windows') {
-        if (browser === 'chrome') return standardGenerators.windows_chrome(chromeFullVer);
-        if (browser === 'firefox') return standardGenerators.windows_firefox();
-        if (browser === 'edge') return standardGenerators.windows_edge(chromeFullVer);
-        return standardGenerators.windows_chrome(chromeFullVer);
+        if (browser === 'chrome') return `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${chromeVer} Safari/537.36`;
+        if (browser === 'firefox') return `Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:${rand(115,140)}.0) Gecko/20100101 Firefox/${rand(115,140)}.0`;
+        if (browser === 'edge') return `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${chromeVer} Safari/537.36 Edg/${rand(120,138)}.0.0.0`;
+        return `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${chromeVer} Safari/537.36`;
       }
       if (platform === 'mac') {
-        const isArm = Math.random() > 0.6;
-        if (browser === 'chrome') return isArm ? standardGenerators.mac_arm_chrome(chromeFullVer) : standardGenerators.mac_chrome(chromeFullVer);
-        if (browser === 'firefox') return standardGenerators.mac_firefox();
-        if (browser === 'safari') return standardGenerators.mac_safari();
-        return standardGenerators.mac_chrome(chromeFullVer);
+        if (browser === 'chrome') return `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${chromeVer} Safari/537.36`;
+        if (browser === 'firefox') return `Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:${rand(115,140)}.0) Gecko/20100101 Firefox/${rand(115,140)}.0`;
+        if (browser === 'safari') return `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/${rand(16,18)}.1 Safari/605.1.15`;
+        return `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${chromeVer} Safari/537.36`;
       }
       if (platform === 'iphone') {
-        if (browser === 'chrome') return standardGenerators.iphone_chrome(chromeFullVer);
-        if (browser === 'safari') return standardGenerators.iphone_safari();
-        return standardGenerators.iphone_safari();
+        if (browser === 'chrome') return `Mozilla/5.0 (iPhone; CPU iPhone OS ${rand(16,18)}_${rand(0,2)} like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/${chromeVer.split('.')[0]}.0.${rand(3000,5500)}.${rand(10,99)} Mobile/15E148 Safari/604.1`;
+        return `Mozilla/5.0 (iPhone; CPU iPhone OS ${rand(16,18)}_${rand(0,3)} like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/${rand(16,18)}.0 Mobile/15E148 Safari/604.1`;
       }
       if (platform === 'ipad') {
-        if (browser === 'safari') return standardGenerators.ipad_safari();
-        return standardGenerators.ipad_safari();
+        return `Mozilla/5.0 (iPad; CPU OS ${rand(16,18)}_${rand(0,2)} like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/${rand(16,18)}.0 Mobile/15E148 Safari/604.1`;
       }
       if (platform === 'android') {
-        if (browser === 'chrome') return standardGenerators.android_chrome(chromeFullVer);
-        if (browser === 'firefox') return standardGenerators.android_firefox();
-        return standardGenerators.android_chrome(chromeFullVer);
+        if (browser === 'chrome') return `Mozilla/5.0 (Linux; Android ${rand(11,14)}; Pixel ${rand(4,7)}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${chromeVer} Mobile Safari/537.36`;
+        if (browser === 'firefox') return `Mozilla/5.0 (Android ${rand(11,14)}; Mobile; rv:${rand(115,138)}.0) Gecko/${rand(115,138)}.0 Firefox/${rand(115,138)}.0`;
+        return `Mozilla/5.0 (Linux; Android ${rand(11,14)}; Pixel ${rand(4,7)}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${chromeVer} Mobile Safari/537.36`;
       }
       if (platform === 'linux') {
-        if (browser === 'chrome') return standardGenerators.linux_chrome(chromeFullVer);
-        return standardGenerators.linux_chrome(chromeFullVer);
+        return `Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${chromeVer} Safari/537.36`;
       }
-      return standardGenerators.windows_chrome(chromeFullVer);
+      return `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${chromeVer} Safari/537.36`;
     }
 
-    function generateBatch(platformFilter, browserFilter, chromeRangeFilter) {
-      let platforms = [];
-      if (platformFilter === 'all') platforms = ['windows', 'mac', 'iphone', 'ipad', 'android', 'linux'];
-      else platforms = [platformFilter];
+    // ডিভাইস ও ব্রাউজার লেবেল বের করার ফাংশন
+    function getDeviceLabel(platform, uaString) {
+      if (uaString.includes('FBAN') || uaString.includes('FB_IAB')) return '📘 Facebook';
+      if (uaString.includes('Instagram')) return '📸 Instagram';
+      if (uaString.includes('Twitter/') || uaString.includes('com.twitter')) return '🐦 X (Twitter)';
+      if (uaString.includes('Reddit/')) return '🤖 Reddit';
+      if (uaString.includes('zhiliaoapp') || uaString.includes('musically')) return '🎵 TikTok';
+      if (uaString.includes('Snapchat/')) return '👻 Snapchat';
+      if (uaString.includes('LinkedIn/')) return '🔗 LinkedIn';
+      if (uaString.includes('Telegram/')) return '💬 Telegram';
+      if (uaString.includes('WhatsApp/')) return '📲 WhatsApp';
       
-      const items = [];
-      for (let i = 0; i < 24; i++) {
-        let platform = platforms[rand(0, platforms.length-1)];
-        let browser = '';
-        let ua = '';
-        
-        if (browserFilter === 'social') {
-          // force social UA (independent of platform but we adjust label later)
-          ua = getSocialUA();
-          browser = 'social';
-          // keep platform hint based on UA content for label
-          if (ua.includes('iPhone') || ua.includes('iOS')) platform = 'iphone';
-          else if (ua.includes('Android')) platform = 'android';
-          else platform = 'social-app';
-        } 
-        else if (browserFilter === 'all') {
-          // 45% chance social, rest standard browsers
-          const useSocial = Math.random() < 0.45;
-          if (useSocial) {
-            ua = getSocialUA();
-            browser = 'social';
-            if (ua.includes('iPhone') || ua.includes('iOS')) platform = 'iphone';
-            else if (ua.includes('Android')) platform = 'android';
-            else platform = 'social-app';
-          } else {
-            const browsersList = ['chrome', 'firefox', 'safari', 'edge'];
-            browser = browsersList[rand(0, browsersList.length-1)];
-            if (browser === 'safari' && (platform === 'windows' || platform === 'android')) browser = 'chrome';
-            if (browser === 'edge' && platform === 'iphone') browser = 'chrome';
-            const chromeObj = getChromeVersion(chromeRangeFilter);
-            ua = getStandardUA(platform, browser, chromeObj.full, chromeRangeFilter);
-          }
-        } 
-        else {
-          // specific browser (chrome, firefox, safari, edge)
-          browser = browserFilter;
-          if (browser === 'safari' && (platform === 'windows' || platform === 'android')) browser = 'chrome';
-          if (browser === 'edge' && platform === 'iphone') browser = 'chrome';
-          const chromeObj = getChromeVersion(chromeRangeFilter);
-          ua = getStandardUA(platform, browser, chromeObj.full, chromeRangeFilter);
-        }
-        
-        // Ensure chrome version constraint if UA contains Chrome/ and filter active
-        if (chromeRangeFilter !== 'all' && (ua.includes('Chrome/') && !ua.includes('Edg') && !ua.includes('CriOS'))) {
-          let match = ua.match(/Chrome\/(\d+)\./);
-          if (match) {
-            let major = parseInt(match[1]);
-            let allowed = true;
-            if (chromeRangeFilter === '133-136' && (major<133 || major>136)) allowed=false;
-            if (chromeRangeFilter === '137-140' && (major<137 || major>140)) allowed=false;
-            if (chromeRangeFilter === '141-146' && (major<141 || major>146)) allowed=false;
-            if (!allowed) {
-              const newVer = getChromeVersion(chromeRangeFilter);
-              // replace chrome version
-              ua = ua.replace(/Chrome\/\d+\.\d+\.\d+\.\d+/, `Chrome/${newVer.full}`);
-            }
-          }
-        }
-        
-        items.push({ ua, platform, browser });
-      }
-      return items;
+      if (platform === 'windows') return '🪟 Windows';
+      if (platform === 'mac') return '🍎 macOS';
+      if (platform === 'iphone') return '📱 iPhone';
+      if (platform === 'ipad') return '📱 iPad';
+      if (platform === 'android') return '🤖 Android';
+      if (platform === 'linux') return '🐧 Linux';
+      return '💻 Desktop';
     }
-    
-    function getPlatformLabel(platform, browser, uaString) {
-      let deviceLabel = '';
-      if (platform === 'windows') deviceLabel = '🪟 Windows';
-      else if (platform === 'mac') deviceLabel = '🍎 macOS';
-      else if (platform === 'iphone') deviceLabel = '📱 iPhone iOS';
-      else if (platform === 'ipad') deviceLabel = '📱 iPadOS';
-      else if (platform === 'android') deviceLabel = '🤖 Android';
-      else if (platform === 'linux') deviceLabel = '🐧 Linux';
-      else deviceLabel = '📲 Mobile App';
-      
-      let appLabel = '';
-      if (browser === 'social') {
-        if (uaString.includes('FBAN') || uaString.includes('FB_IAB')) appLabel = '📘 Facebook';
-        else if (uaString.includes('Instagram')) appLabel = '📸 Instagram';
-        else if (uaString.includes('Twitter/') || uaString.includes('com.twitter')) appLabel = '🐦 X (Twitter)';
-        else if (uaString.includes('Reddit/')) appLabel = '🤖 Reddit';
-        else if (uaString.includes('musically') || uaString.includes('zhiliaoapp')) appLabel = '🎵 TikTok';
-        else if (uaString.includes('Snapchat/')) appLabel = '👻 Snapchat';
-        else if (uaString.includes('LinkedIn/')) appLabel = '🔗 LinkedIn';
-        else appLabel = '📱 Social App';
-      } else {
-        if (browser === 'chrome') appLabel = 'Chrome';
-        else if (browser === 'firefox') appLabel = 'Firefox';
-        else if (browser === 'safari') appLabel = 'Safari';
-        else if (browser === 'edge') appLabel = 'Edge';
-        else appLabel = 'Browser';
+
+    function getBrowserLabel(browser, uaString) {
+      if (uaString.includes('FBAN') || uaString.includes('Instagram') || uaString.includes('Twitter') || 
+          uaString.includes('Reddit') || uaString.includes('musically') || uaString.includes('Snapchat') ||
+          uaString.includes('LinkedIn') || uaString.includes('Telegram') || uaString.includes('WhatsApp')) {
+        return '📱 Social App';
       }
-      return `${deviceLabel} · ${appLabel}`;
+      if (browser === 'chrome') return '🌐 Chrome';
+      if (browser === 'firefox') return '🦊 Firefox';
+      if (browser === 'safari') return '🧭 Safari';
+      if (browser === 'edge') return '🌍 Edge';
+      return '🌐 Browser';
     }
-    
-    function render() {
+
+    // মেইন জেনারেশন ফাংশন
+    function generateUAs() {
       const platformVal = document.getElementById('platformFilter').value;
       const browserVal = document.getElementById('browserFilter').value;
-      const chromeRangeVal = document.getElementById('chromeVersionFilter').value;
-      const batch = generateBatch(platformVal, browserVal, chromeRangeVal);
-      const container = document.getElementById('uaListContainer');
-      container.innerHTML = '';
-      batch.forEach(item => {
+      const chromeRangeVal = document.getElementById('chromeFilter').value;
+      const count = parseInt(document.getElementById('countFilter').value) || 20;
+
+      let platforms = [];
+      if (platformVal === 'all') platforms = ['windows', 'mac', 'iphone', 'ipad', 'android', 'linux'];
+      else platforms = [platformVal];
+
+      const items = [];
+
+      for (let i = 0; i < count; i++) {
+        let platform = platforms[rand(0, platforms.length - 1)];
+        let ua = '';
+        let browser = '';
+
+        if (browserVal === 'social') {
+          ua = getSocialUA();
+          browser = 'social';
+        } 
+        else if (browserVal === 'all') {
+          const isSocial = Math.random() < 0.4;
+          if (isSocial) {
+            ua = getSocialUA();
+            browser = 'social';
+          } else {
+            const browsers = ['chrome', 'firefox', 'safari', 'edge'];
+            browser = browsers[rand(0, browsers.length - 1)];
+            if (browser === 'safari' && (platform === 'windows' || platform === 'android')) browser = 'chrome';
+            const chromeVer = getChromeVersion(chromeRangeVal).full;
+            ua = getStandardUA(platform, browser, chromeVer);
+          }
+        }
+        else {
+          browser = browserVal;
+          if (browser === 'safari' && (platform === 'windows' || platform === 'android')) browser = 'chrome';
+          const chromeVer = getChromeVersion(chromeRangeVal).full;
+          ua = getStandardUA(platform, browser, chromeVer);
+        }
+
+        items.push({ ua, platform, browser });
+      }
+
+      return items;
+    }
+
+    // রেন্ডার ফাংশন
+    function render() {
+      const items = generateUAs();
+      const grid = document.getElementById('uaGrid');
+      grid.innerHTML = '';
+
+      items.forEach(item => {
         const card = document.createElement('div');
         card.className = 'ua-card';
-        const label = getPlatformLabel(item.platform, item.browser, item.ua);
-        const safeUA = item.ua.replace(/[&<>]/g, function(m) { return m === '&' ? '&amp;' : (m === '<' ? '&lt;' : '&gt;'); });
+        
+        const deviceLabel = getDeviceLabel(item.platform, item.ua);
+        const browserLabel = getBrowserLabel(item.browser, item.ua);
+        
         card.innerHTML = `
-          <div class="ua-header">
-            <span class="badge platform">${label}</span>
-            <button class="copy-btn" data-ua="${safeUA.replace(/"/g, '&quot;')}">📋 Copy UA</button>
+          <div class="card-header">
+            <div>
+              <span class="device-tag">${deviceLabel}</span>
+              <span class="browser-tag">${browserLabel}</span>
+            </div>
+            <button class="copy-btn" data-ua="${escapeHtml(item.ua)}">📋 কপি</button>
           </div>
-          <div class="useragent-string">${safeUA}</div>
+          <div class="user-agent-text">${escapeHtml(item.ua)}</div>
         `;
-        container.appendChild(card);
+        grid.appendChild(card);
       });
+
+      // কপি বাটন ইভেন্ট
       document.querySelectorAll('.copy-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          const raw = btn.getAttribute('data-ua');
-          navigator.clipboard.writeText(raw).then(() => {
-            const orig = btn.innerText;
-            btn.innerText = '✓ Copied!';
-            setTimeout(() => btn.innerText = orig, 1300);
-          }).catch(() => alert('Copy manually'));
+        btn.addEventListener('click', async (e) => {
+          const ua = btn.getAttribute('data-ua');
+          try {
+            await navigator.clipboard.writeText(ua);
+            const originalText = btn.innerText;
+            btn.innerText = '✅ কপি হয়েছে!';
+            setTimeout(() => { btn.innerText = originalText; }, 1500);
+          } catch (err) {
+            alert('কপি করতে ব্যর্থ হয়েছে');
+          }
         });
       });
-      const statsDiv = document.getElementById('statsArea');
-      statsDiv.innerHTML = `<span>✅ ${batch.length} UAs · Social media apps (FB, IG, X, Reddit, TikTok, Snap, LinkedIn)</span><span>🎯 ${platformVal} / ${browserVal} · Chrome ${chromeRangeVal}</span>`;
+
+      document.getElementById('stats').innerHTML = `
+        <span>✅ ${items.length}টি ইউজার এজেন্ট তৈরি হয়েছে</span>
+        <span>🎯 Chrome ভার্সন: ${document.getElementById('chromeFilter').value}</span>
+      `;
     }
-    
-    document.getElementById('refreshBtn').addEventListener('click', render);
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>]/g, function(m) {
+        if (m === '&') return '&amp;';
+        if (m === '<') return '&lt;';
+        if (m === '>') return '&gt;';
+        return m;
+      });
+    }
+
+    // ইভেন্ট লিসেনার
+    document.getElementById('generateBtn').addEventListener('click', render);
     document.getElementById('platformFilter').addEventListener('change', render);
     document.getElementById('browserFilter').addEventListener('change', render);
-    document.getElementById('chromeVersionFilter').addEventListener('change', render);
+    document.getElementById('chromeFilter').addEventListener('change', render);
+    document.getElementById('countFilter').addEventListener('change', render);
+
+    // পেজ লোডে রেন্ডার
     render();
   })();
 </script>
